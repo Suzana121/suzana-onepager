@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suzana Uvadiev</title>
+  <meta name="description" content="Suzana Uvadiev, Junior Software Developer. Backend, mobile and web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top">suzana<span>.dev</span></a>
+    <nav class="nav__links">
+      <a href="#story" data-i18n="nav.story">הסיפור</a>
+      <a href="#projects" data-i18n="nav.projects">פרויקטים</a>
+      <a href="#skills" data-i18n="nav.skills">כלים</a>
+      <a href="#contact" data-i18n="nav.contact">צור קשר</a>
+    </nav>
+    <button class="lang" type="button" aria-label="Switch language">EN</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hero__eyebrow" data-i18n="hero.eyebrow">מפתחת תוכנה · ראשון לציון</p>
+      <h1 class="hero__title">
+        <span class="line"><span data-i18n="hero.hi">היי, אני</span></span>
+        <span class="line"><span class="accent" data-i18n="hero.name">סוזנה.</span></span>
+      </h1>
+      <p class="hero__lead" data-i18n="hero.lead">בוגרת מדעי המחשב. אני בונה backend, אפליקציות מובייל ואתרים, ומשיקה אתרים אמיתיים ללקוחות מאז 2022.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#projects" data-i18n="hero.cta">לפרויקטים</a>
+        <a class="btn" href="assets/Suzana-Uvadiev-CV.pdf" download data-i18n="hero.cv">הורדת קורות חיים</a>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <h2 class="section-title" data-i18n="story.title">הסיפור שלי</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <span class="timeline__year">2022</span>
+          <h3 data-i18n="story.s1.title">האתר הראשון ללקוח</h3>
+          <p data-i18n="story.s1.text">התחלתי לעבוד כמפתחת אתרים בסטודיו Kulialma. בניתי ותחזקתי אתרי לקוחות ב-WordPress ו-Elementor, ולמדתי מה זה למסור עבודה אמיתית בזמן.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year">B.Sc.</span>
+          <h3 data-i18n="story.s2.title">מדעי המחשב</h3>
+          <p data-i18n="story.s2.text">במקביל לעבודה סיימתי תואר במדעי המחשב. בפרויקט הגמר, Cardify, לקחתי אחריות על כל צד השרת: Flask ומודל למידת מכונה שמזהה הונאות כרטיסי אשראי.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year">API</span>
+          <h3 data-i18n="story.s3.title">מפרויקט לשירות אמיתי</h3>
+          <p data-i18n="story.s3.text">בניתי מחדש את הליבה של Cardify כשירות ברמת production: FastAPI, PostgreSQL, בדיקות, Docker ו-CI, עם הסבר לכל התראה.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year" data-i18n="story.s4.year">עכשיו</span>
+          <h3 data-i18n="story.s4.title">אבטחה ומה שבא אחריה</h3>
+          <p data-i18n="story.s4.text">היום אני בונה Mini-SIEM שמזהה מתקפות בלוגים של Linux, ומחפשת את התפקיד הראשון שלי כמפתחת ג'וניור.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <h2 class="section-title" data-i18n="projects.title">פרויקטים</h2>
+
+      <article class="project">
+        <div class="project__meta"><span>01</span><span data-i18n="p1.tag">פרויקט גמר</span></div>
+        <h3 class="project__name">Cardify</h3>
+        <p class="project__sub" data-i18n="p1.sub">זיהוי הונאות בכרטיסי אשראי</p>
+        <p data-i18n="p1.text">אפליקציית Android שמסמנת עסקאות חשודות בזמן אמת. שרת Python Flask מריץ מודל למידת מכונה שמזהה עסקאות שלא תואמות את דפוס ההוצאות הרגיל של המשתמש.</p>
+        <ul class="tags"><li>Kotlin</li><li>Android</li><li>Python</li><li>Flask</li><li>ML</li><li>Firebase</li></ul>
+        <div class="shots">
+          <img src="images/cardify/login.jpg" alt="Cardify login" loading="lazy">
+          <img src="images/cardify/home.jpg" alt="Cardify home" loading="lazy">
+          <img src="images/cardify/transactions.jpg" alt="Cardify transactions" loading="lazy">
+          <img src="images/cardify/stats.jpg" alt="Cardify stats" loading="lazy">
+        </div>
+        <a class="link" href="https://github.com/Suzana121/Smart-Credit-Card-Transaction-Analysis" target="_blank" rel="noopener" data-i18n="link.code">לקוד ←</a>
+      </article>
+
+      <article class="project">
+        <div class="project__meta"><span>02</span><span data-i18n="p2.tag">API חי</span></div>
+        <h3 class="project__name">Cardify Fraud API</h3>
+        <p data-i18n="p2.text">כל עסקה מקבלת ציון מול היסטוריית ההוצאות של אותו משתמש, על ידי מנוע חוקים שקוף, וכל התראה מסבירה למה.</p>
+        <pre class="code" dir="ltr">POST /transactions → FLAGGED · risk 75
+HIGH_AMOUNT_VS_MEDIAN  +40  99.1× your median
+NEW_MERCHANT           +20  first time here
+FOREIGN_CURRENCY       +15  paid in USD</pre>
+        <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>JWT</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <a class="link" href="https://cardify-fraud-api.onrender.com/docs" target="_blank" rel="noopener" data-i18n="link.docs">לתיעוד החי ←</a>
+        <a class="link" href="https://github.com/Suzana121/cardify-fraud-api" target="_blank" rel="noopener" data-i18n="link.code">לקוד ←</a>
+      </article>
+
+      <article class="project">
+        <div class="project__meta"><span>03</span><span data-i18n="p3.tag">אבטחה · בעבודה</span></div>
+        <h3 class="project__name">Mini-SIEM</h3>
+        <p data-i18n="p3.text">SIEM קל משקל: קולט לוגים גולמיים של Linux, מנרמל אותם לסכמה אחת ומריץ 11 חוקי זיהוי שממופים ל-MITRE ATT&amp;CK, מ-brute force ב-SSH ועד חשבונות backdoor.</p>
+        <pre class="code" dir="ltr">10:15:44  MEDIUM    ssh-brute-force          T1110.001
+10:15:47  CRITICAL  ssh-brute-force-success  T1110
+10:16:12  CRITICAL  backdoor-account         T1136.001</pre>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Redis Streams</li><li>MITRE ATT&amp;CK</li><li>Docker</li></ul>
+        <a class="link" href="https://github.com/Suzana121/mini-siem" target="_blank" rel="noopener" data-i18n="link.code">לקוד ←</a>
+      </article>
+
+      <article class="project">
+        <div class="project__meta"><span>04</span><span data-i18n="p4.tag">Full-stack</span></div>
+        <h3 class="project__name" data-i18n="p4.name">פלטפורמת קורסים אונליין</h3>
+        <p data-i18n="p4.text">אתר מלא לקנייה וצפייה בקורסים: הרשמה והתחברות, עמודי קורס עם ביקורות, פרופיל משתמש, דף תשלום ופאנל ניהול, כולל איפוס סיסמה במייל ושיעורים מ-YouTube.</p>
+        <ul class="tags"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>JavaScript</li></ul>
+        <div class="shots">
+          <img src="images/courses/home.jpg" alt="Courses home" loading="lazy">
+          <img src="images/courses/catalog.jpg" alt="Courses catalog" loading="lazy">
+          <img src="images/courses/my-courses.jpg" alt="My courses" loading="lazy">
+        </div>
+        <a class="link" href="https://github.com/Suzana121/website-project-2025" target="_blank" rel="noopener" data-i18n="link.code">לקוד ←</a>
+      </article>
+
+      <article class="project">
+        <div class="project__meta"><span>05</span><span data-i18n="p5.tag">משחק</span></div>
+        <h3 class="project__name">RPG 3D Game</h3>
+        <p data-i18n="p5.text">משחק RPG בתלת-ממד ב-Godot ו-GDScript, עם Claude כשותף לקוד: שחקן, דמויות, חפצים ומערכות עולם.</p>
+        <video class="video" src="media/game.mp4" poster="media/game-poster.jpg" muted loop playsinline controls preload="none"></video>
+        <ul class="tags"><li>Godot</li><li>GDScript</li><li>3D</li></ul>
+        <a class="link" href="https://github.com/Suzana121/RPG-3D-Game" target="_blank" rel="noopener" data-i18n="link.code">לקוד ←</a>
+      </article>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+      <h2 class="section-title" data-i18n="skills.title">ארגז הכלים</h2>
+      <div class="marquee" dir="ltr" aria-label="Skills">
+        <div class="marquee__track">
+          <span>Kotlin</span><span>Android</span><span>Firebase</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Godot</span><span>WordPress</span>
+        </div>
+      </div>
+      <div class="langs">
+        <h3 data-i18n="langs.title">שפות</h3>
+        <ul>
+          <li data-i18n="langs.he">עברית · שפת אם</li>
+          <li data-i18n="langs.en">אנגלית · רמה גבוהה</li>
+          <li data-i18n="langs.ru">רוסית · טובה</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2 class="contact__title" data-i18n="contact.title">פתוחה לתפקידי מפתחת ג'וניור.</h2>
+      <p data-i18n="contact.text">בואו נדבר.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/suzana-uvadiev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Suzana121" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="assets/Suzana-Uvadiev-CV.pdf" download data-i18n="hero.cv">הורדת קורות חיים</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Suzana Uvadiev</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
