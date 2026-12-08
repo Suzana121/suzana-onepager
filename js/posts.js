@@ -12,8 +12,8 @@
 //
 // A short lnkd.in link with no title shows a plain "Read on LinkedIn" card.
 window.LINKEDIN_POSTS = [
-  { url: 'https://lnkd.in/p/djdN9akD' },
-  { url: 'https://lnkd.in/p/dTmCdEbi' },
+  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7535991593301020672/' },
+  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7533490668086648833/' },
 ];
 
 (function () {
