@@ -44,6 +44,22 @@
     });
   }
 
+  // YouTube: show the thumbnail, load the player only when clicked.
+  document.querySelectorAll('[data-yt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'yt';
+      box.append(f);
+      btn.replaceWith(box);
+      f.focus();
+    }, { once: true });
+  });
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // No GSAP (offline/blocked) or reduced motion: show everything, no animation.
@@ -63,9 +79,16 @@
     .from('.hero__eyebrow, .hero__lead, .hero .btn', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
 
   // Timeline line draws as you scroll through the story.
-  gsap.fromTo('.timeline', { '--line': 0 }, {
+  // Dots light up when the drawn line reaches them.
+  const timeline = document.querySelector('.timeline');
+  const items = [...timeline.querySelectorAll('.timeline__item')];
+  gsap.fromTo(timeline, { '--line': 0 }, {
     '--line': 1, ease: 'none',
-    scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true }
+    scrollTrigger: { trigger: timeline, start: 'top 65%', end: 'bottom 65%', scrub: true },
+    onUpdate() {
+      const tip = timeline.offsetHeight * this.progress();
+      items.forEach((it) => it.classList.toggle('is-on', it.offsetTop + 13 <= tip));
+    }
   });
 
   const track = document.querySelector('.marquee__track');

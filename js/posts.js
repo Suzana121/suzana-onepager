@@ -12,8 +12,16 @@
 //
 // A short lnkd.in link with no title shows a plain "Read on LinkedIn" card.
 window.LINKEDIN_POSTS = [
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7535991593301020672/' },
-  { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7533490668086648833/' },
+  {
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7535991593301020672/',
+    title: 'מאחורי Cardify | פרק 2 מתוך 4',
+    image: 'images/posts/cardify-ep2.jpg'
+  },
+  {
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7533490668086648833/',
+    title: 'מאחורי Cardify | פרק 1 מתוך 4',
+    image: 'images/posts/cardify-ep1.jpg'
+  },
 ];
 
 (function () {
@@ -39,10 +47,12 @@ window.LINKEDIN_POSTS = [
     const a = el('a', 'post');
     a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
     if (p.image) {
-      const img = el('img', 'post__img'); img.src = p.image; img.alt = ''; img.loading = 'lazy';
+      const img = el('img', 'post__img'); img.src = p.image; img.alt = p.title ? 'Cover image: ' + p.title : ''; img.loading = 'lazy';
       a.append(img);
     }
-    a.append(el('h3', 'post__title', p.title || 'A post from my LinkedIn'), el('span', 'post__more', 'Read on LinkedIn'));
+    const title = el('h3', 'post__title', p.title || 'A post from my LinkedIn');
+    title.dir = 'auto'; // Hebrew titles read right to left
+    a.append(title, el('span', 'post__more', 'Read on LinkedIn'));
     return a;
   }
 
