@@ -1,17 +1,19 @@
-// LinkedIn posts shown in the "From my LinkedIn" section.
+// LinkedIn posts shown in the "From my LinkedIn" section. Newest first.
 //
-// To add a post: open it on LinkedIn, copy its link (⋯ menu → "Copy link to post")
-// and add an entry below. Newest first.
+// Two ways to show a post:
 //
-//   { url: 'https://www.linkedin.com/posts/suzana-uvadiev_...-activity-7234567890123456789-AbCd' }
+// 1. Card: image + title + link (matches the site's style)
+//    { url: 'https://lnkd.in/p/…', title: 'What I learned building a Mini-SIEM', image: 'images/posts/siem.jpg' }
+//    Put the image in images/posts/ (a screenshot of the post's picture works).
 //
-// That shows LinkedIn's own embedded post. For a lighter card in the site's style,
-// add the text yourself as well:
+// 2. LinkedIn's own embed: give only the full post link (⋯ → "Copy link to post",
+//    then open it and copy the address bar; it must contain "activity-" + a long number):
+//    { url: 'https://www.linkedin.com/posts/suzana-uvadiev_…-activity-7234567890123456789-AbCd' }
 //
-//   { url: '...', date: '2026-11-20', text: 'First lines of the post…', image: 'images/posts/siem.jpg' }
-//
-// With no entries, the section shows a single "Follow me on LinkedIn" card.
+// A short lnkd.in link with no title shows a plain "Read on LinkedIn" card.
 window.LINKEDIN_POSTS = [
+  { url: 'https://lnkd.in/p/djdN9akD' },
+  { url: 'https://lnkd.in/p/dTmCdEbi' },
 ];
 
 (function () {
@@ -40,13 +42,7 @@ window.LINKEDIN_POSTS = [
       const img = el('img', 'post__img'); img.src = p.image; img.alt = ''; img.loading = 'lazy';
       a.append(img);
     }
-    if (p.date) {
-      const t = el('time', 'post__date');
-      t.dateTime = p.date;
-      t.textContent = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      a.append(t);
-    }
-    a.append(el('p', 'post__text', p.text), el('span', 'post__more', 'Read on LinkedIn'));
+    a.append(el('h3', 'post__title', p.title || 'A post from my LinkedIn'), el('span', 'post__more', 'Read on LinkedIn'));
     return a;
   }
 
@@ -62,7 +58,7 @@ window.LINKEDIN_POSTS = [
     const a = el('a', 'post post--empty');
     a.href = profile; a.target = '_blank'; a.rel = 'noopener';
     a.append(
-      el('p', 'post__text', 'I write about what I build: fraud detection, security tooling, and what I learn along the way.'),
+      el('h3', 'post__title', 'I write about what I build: fraud detection, security tooling, and what I learn along the way.'),
       el('span', 'post__more', 'Follow me on LinkedIn')
     );
     grid.append(a);
@@ -71,7 +67,7 @@ window.LINKEDIN_POSTS = [
 
   posts.forEach((p) => {
     const src = embedUrl(p.url);
-    if (p.text || !src) grid.append(card(p));
+    if (p.title || p.image || !src) grid.append(card(p));
     else grid.append(embed(p, src));
   });
 })();

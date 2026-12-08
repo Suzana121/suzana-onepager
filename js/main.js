@@ -15,17 +15,31 @@
     });
   });
 
-  // Gradient in the name follows the cursor (positions are in viewport coordinates).
-  const hero = document.querySelector('.hero');
   const root = document.documentElement;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (finePointer) {
+  const hero = document.querySelector('.hero');
+  const fill = document.querySelector('.hero__line--fill');
+
+  // Give each letter of "Suzana" its slice of one shared gradient.
+  function measure() {
+    const letters = fill.querySelectorAll('.ch');
+    const first = letters[0].offsetLeft;
+    const last = letters[letters.length - 1];
+    fill.style.setProperty('--w', (last.offsetLeft + last.offsetWidth - first) + 'px');
+    letters.forEach((c) => c.style.setProperty('--x', (c.offsetLeft - first) + 'px'));
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+
+  // The glow inside "Suzana" follows the cursor.
+  if (window.matchMedia('(pointer: fine)').matches) {
     let raf = 0;
     hero.addEventListener('pointermove', (e) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        root.style.setProperty('--mx', e.clientX + 'px');
-        root.style.setProperty('--my', e.clientY + 'px');
+        const r = fill.getBoundingClientRect();
+        fill.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+        fill.style.setProperty('--gy', (e.clientY - r.top) + 'px');
       });
     });
   }
@@ -33,7 +47,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // No GSAP (offline/blocked) or reduced motion: show everything, no animation.
-  if (reduce || !window.gsap) { root.classList.add('no-anim'); return; }
+  if (reduce || !window.gsap) { root.classList.add('no-anim'); hero.classList.add('is-ready'); return; }
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -43,9 +57,9 @@
   });
 
   // The one orchestrated moment: the name rises in letter by letter.
-  gsap.timeline({ defaults: { ease: 'power4.out' } })
-    .from('.hero__line--fill .ch', { yPercent: 115, rotate: 12, duration: 1.1, stagger: 0.06 })
-    .from('.hero__line--stroke .ch', { yPercent: 115, rotate: -12, duration: 1.1, stagger: 0.05 }, '-=0.95')
+  gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: () => hero.classList.add('is-ready') })
+    .from('.hero__line--fill .ch', { yPercent: 115, rotate: 12, duration: 1.1, stagger: 0.06, clearProps: 'transform' })
+    .from('.hero__line--stroke .ch', { yPercent: 115, rotate: -12, duration: 1.1, stagger: 0.05, clearProps: 'transform' }, '-=0.95')
     .from('.hero__eyebrow, .hero__lead, .hero .btn', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
 
   // Timeline line draws as you scroll through the story.
