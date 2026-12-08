@@ -1,6 +1,6 @@
 # Suzana Uvadiev — One-pager
 
-Personal one-page site in Hebrew and English (toggle in the header), with scroll animations by GSAP + ScrollTrigger.
+Personal one-page site in English, with scroll animations by GSAP + ScrollTrigger.
 
 Plain HTML, CSS and JavaScript. No build step.
 
@@ -10,8 +10,20 @@ Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.serve
 
 ## Files
 
-- `index.html` — page structure and Hebrew text (default language)
-- `css/style.css` — styling, RTL/LTR aware
-- `js/i18n.js` — English strings and the language switch (choice saved in localStorage)
-- `js/main.js` — GSAP animations; skipped when the user prefers reduced motion or GSAP fails to load
+- `index.html` — page structure and text
+- `css/style.css` — styling (Unbounded Black for display type, Space Grotesk for body)
+- `js/main.js` — hero letter effects and GSAP animations; skipped when the user prefers reduced motion or GSAP fails to load
+- `js/posts.js` — LinkedIn posts list: paste a post's link into `LINKEDIN_POSTS` to show it
 - `images/`, `media/`, `assets/` — project screenshots, game video, CV
+
+## Adding a LinkedIn post
+
+On LinkedIn, open the post, choose ⋯ → "Copy link to post", and add it to `js/posts.js`:
+
+```js
+window.LINKEDIN_POSTS = [
+  { url: 'https://www.linkedin.com/posts/suzana-uvadiev_...-activity-7234567890123456789-AbCd' },
+];
+```
+
+Add `text`, `date` and optionally `image` to show a card in the site's own style instead of LinkedIn's embed.
