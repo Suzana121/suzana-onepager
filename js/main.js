@@ -44,22 +44,6 @@
     });
   }
 
-  // YouTube: show the thumbnail, load the player only when clicked.
-  document.querySelectorAll('[data-yt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0';
-      f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      const box = document.createElement('div');
-      box.className = 'yt';
-      box.append(f);
-      btn.replaceWith(box);
-      f.focus();
-    }, { once: true });
-  });
-
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // No GSAP (offline/blocked) or reduced motion: show everything, no animation.

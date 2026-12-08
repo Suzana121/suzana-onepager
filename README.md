@@ -13,6 +13,7 @@ Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.serve
 - `index.html` — page structure and text
 - `css/style.css` — styling (Unbounded Black for display type, Space Grotesk for body)
 - `js/main.js` — hero letter effects and GSAP animations; skipped when the user prefers reduced motion or GSAP fails to load
+- `js/videos.js` — Kulialma video carousel (YouTube ids) and the video lightbox
 - `js/posts.js` — LinkedIn posts list (image + title cards; images in `images/posts/`)
 - `images/`, `media/`, `assets/` — project screenshots, game video, CV
 

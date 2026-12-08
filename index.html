@@ -100,22 +100,19 @@
         <p class="project__tag">Client work</p>
         <h3 class="project__name">Kulialma Studio</h3>
         <p class="project__sub">Web developer at a branding and web design studio</p>
-        <p>I built and maintained sites for the studio's clients, well beyond page builders: I planned complex WordPress sites around custom post types, wrote custom code for each client's needs, and edited the showcase video for each site. Here are a few sites I worked on, in the videos I made for them:</p>
-        <div class="videos">
-          <button class="yt" type="button" data-yt="expDVyyG1p8" aria-label="Play video: site for Or-Eli Ben Atar">
-            <img src="https://i.ytimg.com/vi/expDVyyG1p8/hqdefault.jpg" alt="" loading="lazy">
-            <span class="yt__title">Site for Or-Eli Ben Atar</span>
-          </button>
-          <button class="yt" type="button" data-yt="ffMw4BLm5vA" aria-label="Play video: site for Roni Fishman">
-            <img src="https://i.ytimg.com/vi/ffMw4BLm5vA/hqdefault.jpg" alt="" loading="lazy">
-            <span class="yt__title">Site for Roni Fishman</span>
-          </button>
-          <button class="yt" type="button" data-yt="r7J0njZo0f0" aria-label="Play video: site for Amit Nuriani">
-            <img src="https://i.ytimg.com/vi/r7J0njZo0f0/hqdefault.jpg" alt="" loading="lazy">
-            <span class="yt__title">Site for Amit Nuriani</span>
-          </button>
+        <p>I built and maintained sites for the studio's clients, well beyond page builders: I planned complex WordPress sites around custom post types, wrote custom code for each client's needs, and edited the showcase video for each site. Here are sites I worked on, in the videos I made for them:</p>
+        <div class="carousel">
+          <div class="carousel__track" data-videos></div>
+          <div class="carousel__nav">
+            <button class="carousel__btn" type="button" data-videos-prev aria-label="Previous videos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="carousel__btn" type="button" data-videos-next aria-label="Next videos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
-        <ul class="tags"><li>WordPress</li><li>Custom post types</li><li>PHP</li><li>Elementor</li><li>Video editing</li></ul>
+        <ul class="tags"><li>WordPress</li><li>Custom post types</li><li>Elementor</li><li>Video editing</li></ul>
         <div class="links">
           <a class="link" href="https://www.youtube.com/@Studio-Kulialma/videos" target="_blank" rel="noopener">More videos on YouTube</a>
         </div>
@@ -187,7 +184,7 @@ FOREIGN_CURRENCY       +15  paid in USD</pre>
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <h2 class="contact__title">Open to junior developer roles.</h2>
-      <p>Let's talk. I speak Hebrew, English and Russian.</p>
+      <p>Let's talk.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="https://www.linkedin.com/in/suzana-uvadiev/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Suzana121" target="_blank" rel="noopener">GitHub</a>
@@ -196,11 +193,24 @@ FOREIGN_CURRENCY       +15  paid in USD</pre>
     </section>
   </main>
 
+  <dialog class="lightbox" aria-label="Video player">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <p class="lightbox__title"></p>
+        <button class="lightbox__close" type="button" aria-label="Close video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox__frame"></div>
+    </div>
+  </dialog>
+
   <footer class="footer">© <span id="year"></span> Suzana Uvadiev</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/posts.js" defer></script>
+  <script src="js/videos.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
