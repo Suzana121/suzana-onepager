@@ -44,6 +44,19 @@
     });
   }
 
+  // Game video: switch between the first prototype and the current build.
+  const gameVideo = document.querySelector('.video');
+  document.querySelectorAll('.versions__btn').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const wasPlaying = !gameVideo.paused;
+      gameVideo.poster = btn.dataset.poster;
+      gameVideo.src = btn.dataset.src;
+      if (wasPlaying) gameVideo.play().catch(() => {});
+    });
+  });
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // No GSAP (offline/blocked) or reduced motion: show everything, no animation.

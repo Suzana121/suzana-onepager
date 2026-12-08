@@ -163,7 +163,17 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 56px var(--pad)
 .shots--phone img { aspect-ratio: 9 / 16; }
 .shots--wide { grid-template-columns: repeat(2, 1fr); }
 .shots--wide img { aspect-ratio: 16 / 10; object-position: top; }
-.video { border-radius: 10px; border: 1px solid var(--line-c); width: 100%; }
+.video { border-radius: 10px; border: 1px solid var(--line-c); width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.versions {
+  display: inline-flex; align-self: flex-start; padding: 4px; gap: 4px;
+  background: var(--bg); border: 1px solid var(--line-c); border-radius: 999px;
+}
+.versions__btn {
+  font: 500 14px var(--font); color: var(--muted); background: none; border: 0;
+  padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: color .2s, background .2s;
+}
+.versions__btn:hover { color: var(--text); }
+.versions__btn[aria-pressed="true"] { background: var(--accent); color: #1a1226; }
 .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 4px; }
 .link {
   color: var(--accent); font-weight: 500;
