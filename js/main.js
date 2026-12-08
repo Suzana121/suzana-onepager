@@ -91,10 +91,6 @@
     }
   });
 
-  const track = document.querySelector('.marquee__track');
-  track.innerHTML += track.innerHTML;
-  gsap.to(track, { xPercent: -50, duration: 32, ease: 'none', repeat: -1 });
-
   // Play the game video only while visible.
   const video = document.querySelector('.video');
   if (video) {
