@@ -76,7 +76,7 @@
   gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: () => hero.classList.add('is-ready') })
     .from('.hero__line--fill .ch', { yPercent: 115, rotate: 12, duration: 1.1, stagger: 0.06, clearProps: 'transform' })
     .from('.hero__line--stroke .ch', { yPercent: 115, rotate: -12, duration: 1.1, stagger: 0.05, clearProps: 'transform' }, '-=0.95')
-    .from('.hero__eyebrow, .hero__lead, .hero .btn', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
+    .from('.hero__lead, .hero .btn', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
 
   // Timeline line draws as you scroll through the story.
   // Dots light up when the drawn line reaches them.
