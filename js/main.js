@@ -1,73 +1,94 @@
 (function () {
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Split the hero name into letters so each can animate and react on hover.
+  document.querySelectorAll('[data-split]').forEach((line) => {
+    const text = line.textContent;
+    line.textContent = '';
+    line.setAttribute('aria-hidden', 'true');
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.style.setProperty('--i', i);
+      s.textContent = ch;
+      line.append(s);
+    });
+  });
+
   const root = document.documentElement;
+  const hero = document.querySelector('.hero');
+  const fill = document.querySelector('.hero__line--fill');
+
+  // Give each letter of "Suzana" its slice of one shared gradient.
+  function measure() {
+    const letters = fill.querySelectorAll('.ch');
+    const first = letters[0].offsetLeft;
+    const last = letters[letters.length - 1];
+    fill.style.setProperty('--w', (last.offsetLeft + last.offsetWidth - first) + 'px');
+    letters.forEach((c) => c.style.setProperty('--x', (c.offsetLeft - first) + 'px'));
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+
+  // The glow inside "Suzana" follows the cursor.
+  if (window.matchMedia('(pointer: fine)').matches) {
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = fill.getBoundingClientRect();
+        fill.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+        fill.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // Game video: switch between the first prototype and the current build.
+  const gameVideo = document.querySelector('.video');
+  document.querySelectorAll('.versions__btn').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const wasPlaying = !gameVideo.paused;
+      gameVideo.poster = btn.dataset.poster;
+      gameVideo.src = btn.dataset.src;
+      if (wasPlaying) gameVideo.play().catch(() => {});
+    });
+  });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // No GSAP (offline/blocked) or reduced motion: show everything, no animation.
-  if (reduce || !window.gsap) { root.classList.add('no-anim'); return; }
+  if (reduce || !window.gsap) { root.classList.add('no-anim'); hero.classList.add('is-ready'); return; }
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Scroll progress bar
   gsap.to('.progress', {
     scaleX: 1, ease: 'none',
     scrollTrigger: { start: 0, end: 'max', scrub: 0.2 }
   });
 
-  // Hero intro
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('.nav', { y: -30, opacity: 0, duration: 0.6 })
-    .from('.hero__eyebrow', { y: 20, opacity: 0, duration: 0.6 }, '-=0.3')
-    .from('.hero__title .line > span', { yPercent: 110, duration: 0.9, stagger: 0.12 }, '-=0.3')
-    .from('.hero__lead', { y: 20, opacity: 0, duration: 0.6 }, '-=0.5')
-    .from('.hero .btn', { y: 20, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.4')
-    .from('.hero__scroll', { opacity: 0, duration: 0.6 });
+  // The one orchestrated moment: the name rises in letter by letter.
+  gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: () => hero.classList.add('is-ready') })
+    .from('.hero__line--fill .ch', { yPercent: 115, rotate: 12, duration: 1.1, stagger: 0.06, clearProps: 'transform' })
+    .from('.hero__line--stroke .ch', { yPercent: 115, rotate: -12, duration: 1.1, stagger: 0.05, clearProps: 'transform' }, '-=0.95')
+    .from('.hero__lead, .hero .btn', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
 
-  // Section titles
-  gsap.utils.toArray('.section-title').forEach((el) => {
-    gsap.from(el, {
-      y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 85%' }
-    });
-  });
-
-  // Timeline: line draws as you scroll, items fade in
-  gsap.fromTo('.timeline', { '--line': 0 }, {
+  // Timeline line draws as you scroll through the story.
+  // Dots light up when the drawn line reaches them.
+  const timeline = document.querySelector('.timeline');
+  const items = [...timeline.querySelectorAll('.timeline__item')];
+  gsap.fromTo(timeline, { '--line': 0 }, {
     '--line': 1, ease: 'none',
-    scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true }
-  });
-  gsap.utils.toArray('.timeline__item').forEach((el) => {
-    gsap.from(el, {
-      x: () => (root.dir === 'rtl' ? 40 : -40), opacity: 0, duration: 0.7, ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 80%' }
-    });
+    scrollTrigger: { trigger: timeline, start: 'top 65%', end: 'bottom 65%', scrub: true },
+    onUpdate() {
+      const tip = timeline.offsetHeight * this.progress();
+      items.forEach((it) => it.classList.toggle('is-on', it.offsetTop + 13 <= tip));
+    }
   });
 
-  // Project cards
-  gsap.utils.toArray('.project').forEach((card) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 80%' } });
-    tl.from(card, { y: 60, opacity: 0, duration: 0.8, ease: 'power3.out' })
-      .from(card.querySelectorAll('.tags li'), { y: 10, opacity: 0, stagger: 0.04, duration: 0.3 }, '-=0.4')
-      .from(card.querySelectorAll('.shots img'), { y: 30, opacity: 0, stagger: 0.08, duration: 0.5 }, '-=0.3');
-  });
-
-  // Skills marquee
-  const track = document.querySelector('.marquee__track');
-  track.innerHTML += track.innerHTML;
-  gsap.to(track, { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
-
-  gsap.from('.langs li', {
-    y: 20, opacity: 0, stagger: 0.1, duration: 0.5,
-    scrollTrigger: { trigger: '.langs', start: 'top 85%' }
-  });
-
-  gsap.from('.contact > *', {
-    y: 40, opacity: 0, stagger: 0.12, duration: 0.7, ease: 'power3.out',
-    scrollTrigger: { trigger: '.contact', start: 'top 75%' }
-  });
-
-  // Play the game video only while visible
+  // Play the game video only while visible.
   const video = document.querySelector('.video');
   if (video) {
     ScrollTrigger.create({
@@ -76,6 +97,6 @@
     });
   }
 
-  // Direction change shifts layout
-  document.addEventListener('langchange', () => ScrollTrigger.refresh());
+  // Embeds and lazy images change page height.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
