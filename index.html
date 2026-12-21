@@ -231,12 +231,29 @@ FOREIGN_CURRENCY       +15  paid in USD</pre>
     </div>
   </dialog>
 
+  <dialog class="shot-box" aria-label="Screenshot">
+    <div class="shot-box__inner">
+      <img class="shot-box__img" src="" alt="">
+      <button class="shot-box__close lightbox__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="shot-box__nav shot-box__nav--prev lightbox__close" type="button" data-shot-prev aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="shot-box__nav shot-box__nav--next lightbox__close" type="button" data-shot-next aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="shot-box__count" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <footer class="footer">© <span id="year"></span> Suzana Uvadiev</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/posts.js" defer></script>
   <script src="js/videos.js" defer></script>
+  <script src="js/shots.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/cursor.js" defer></script>
 </body>
