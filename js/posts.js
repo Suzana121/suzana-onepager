@@ -13,6 +13,11 @@
 // A short lnkd.in link with no title shows a plain "Read on LinkedIn" card.
 window.LINKEDIN_POSTS = [
   {
+    url: 'https://www.linkedin.com/posts/suzana-uvadiev_backend-python-flask-share-7540692436851777536-dE6-/',
+    title: 'מאחורי Cardify | פרק 3 מתוך 4',
+    image: 'images/posts/cardify-ep3.jpg'
+  },
+  {
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7535991593301020672/',
     title: 'מאחורי Cardify | פרק 2 מתוך 4',
     image: 'images/posts/cardify-ep2.jpg'
