@@ -166,6 +166,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 56px var(--pad)
 .shots img { border-radius: 10px; border: 1px solid var(--line-c); width: 100%; object-fit: cover; }
 .shots--phone { grid-template-columns: repeat(4, 1fr); max-width: 760px; }
 .shots--phone img { aspect-ratio: 9 / 16; }
+.shots--tall img { aspect-ratio: 540 / 1174; }
 .shots--wide { grid-template-columns: repeat(2, 1fr); }
 .shots--wide img { aspect-ratio: 16 / 10; object-position: top; }
 .video { border-radius: 10px; border: 1px solid var(--line-c); width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
