@@ -72,7 +72,7 @@
         <li class="timeline__item">
           <span class="timeline__year">Now</span>
           <h3>Looking for my first developer role</h3>
-          <p>I'm looking for a junior developer position. Meanwhile I keep building side projects to learn new things: a Mini-SIEM that detects attacks in Linux logs, and a 3D game in Godot.</p>
+          <p>I'm looking for a junior developer position. Meanwhile I keep building side projects to learn new things. Right now I'm building a Sleep Tracker mobile app in React Native, and before it came a Mini-SIEM that detects attacks in Linux logs and a 3D game in Godot.</p>
         </li>
       </ol>
     </section>
@@ -80,6 +80,20 @@
     <!-- PROJECTS -->
     <section class="projects" id="projects">
       <h2 class="section-title">Projects</h2>
+
+      <article class="project project--wide">
+        <p class="project__tag"><span class="live-dot" aria-hidden="true"></span>Mobile, building it now</p>
+        <h3 class="project__name">Sleep Tracker</h3>
+        <p class="project__sub">React Native app for logging sleep</p>
+        <p>The project I'm working on right now. Log each night's bedtime, wake time and sleep quality, tag what might have affected it (late coffee, screens, sport), and see the week at a glance: hours slept, weekly average and a history of past nights. Every user's nights are stored in their own Firestore collection, with full create, read, update and delete.</p>
+        <pre class="code">bed 23:40 → wake 07:00   7:20 h   quality 4/5
+tags: screens, sport
+week average             6:52 h</pre>
+        <ul class="tags"><li>React Native</li><li>Expo</li><li>Expo Router</li><li>Firebase</li><li>Firestore</li><li>JavaScript</li></ul>
+        <div class="links">
+          <a class="link" href="https://github.com/Suzana121/sleep-tracker" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
 
       <article class="project project--wide">
         <p class="project__tag">Final project</p>

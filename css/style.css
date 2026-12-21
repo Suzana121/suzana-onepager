@@ -147,6 +147,9 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 56px var(--pad)
 }
 .project--wide { grid-column: 1 / -1; }
 .project__tag { color: var(--accent); font-size: 14px; font-weight: 500; }
+.live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: live-pulse 1.6s ease-in-out infinite; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 .project__name { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.02em; margin-top: -6px; }
 .project__sub { color: var(--accent-2); margin-top: -8px; }
 .project p { color: var(--muted); max-width: 42em; }
