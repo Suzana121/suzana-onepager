@@ -284,28 +284,35 @@ a.post:hover { border-color: var(--accent); transform: translateY(-2px); }
   .posts__grid { grid-template-columns: 1fr; }
 }
 
-/* CUSTOM CURSOR */
-.cursor {
+/* CUSTOM CURSOR: dot on the mouse + ring that glides after it */
+.cursor, .cursor-dot {
   position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
-  width: 0; height: 0; opacity: 0; transition: opacity .2s;
+  width: 0; height: 0; opacity: 0; transition: opacity .3s;
+}
+.cursor::before, .cursor-dot::before {
+  content: ''; position: absolute; left: 0; top: 0; border-radius: 50%;
 }
 .cursor::before {
-  content: ''; position: absolute; left: 0; top: 0;
-  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-  background: var(--accent); border: 1.5px solid var(--accent);
-  transition: width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1), margin .25s cubic-bezier(.2,.8,.2,1), transform .15s, background-color .25s, border-color .25s, box-shadow .25s;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(198, 162, 255, 0.7); background: transparent;
+  transition: width .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1),
+    margin .45s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1),
+    background-color .35s, border-color .35s, box-shadow .35s;
 }
-.cursor.is-visible { opacity: 1; }
+.cursor-dot::before {
+  width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent);
+  transition: transform .3s cubic-bezier(.22,1,.36,1), background-color .3s;
+}
+.cursor.is-visible, .cursor-dot.is-visible { opacity: 1; }
 .cursor.is-hover::before {
-  width: 46px; height: 46px; margin: -23px 0 0 -23px;
-  background: rgba(255, 158, 199, 0.3); border-color: var(--accent-2); border-width: 2px;
-  box-shadow: 0 0 0 1px rgba(14, 13, 18, 0.35), 0 0 18px rgba(255, 158, 199, 0.35);
+  width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  background: rgba(255, 158, 199, 0.22); border-color: var(--accent-2);
+  border-width: 2px; box-shadow: 0 0 0 1px rgba(14, 13, 18, 0.35), 0 0 24px rgba(255, 158, 199, 0.35);
 }
-.cursor.is-down::before { transform: scale(0.7); }
-.cursor.is-hover.is-down::before { transform: scale(0.85); }
+.cursor-dot.is-hover::before { background: var(--accent-2); transform: scale(1.3); }
+.cursor.is-down::before { transform: scale(0.8); }
+.cursor.is-hidden, .cursor-dot.is-hidden { opacity: 0; }
 .has-cursor, .has-cursor * { cursor: none !important; }
-
-.cursor.is-hidden { opacity: 0; }
 .has-cursor dialog[open], .has-cursor dialog[open] * { cursor: auto !important; }
 .has-cursor dialog[open] button { cursor: pointer !important; }
 
