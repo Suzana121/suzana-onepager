@@ -302,7 +302,7 @@ a.post:hover { border-color: var(--accent); transform: translateY(-2px); }
 .footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 20px; border-top: 1px solid var(--line-c); }
 
 @media (max-width: 800px) {
-  .projects { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
   .carousel__track { grid-auto-columns: 82%; }
   .timeline { grid-template-columns: 1fr; padding-left: 40px; row-gap: 0; }
   .timeline::before, .timeline::after { left: 8px; }
@@ -311,10 +311,49 @@ a.post:hover { border-color: var(--accent); transform: translateY(-2px); }
   .shots--phone { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
-  .nav__links { display: none; }
+  body { font-size: 16px; }
+  .nav { gap: 12px; padding-block: 12px; }
+  .nav__links { gap: 14px; font-size: 14px; }
   main > section { padding-block: 44px; }
+  .hero { min-height: calc(100svh - 50px); }
+  .hero__lead { font-size: 17px; margin-top: 22px; }
+  .hero__title { font-size: 15vw; }
   .hero__line--stroke .ch { -webkit-text-stroke-width: 3px; }
-  .posts__grid { grid-template-columns: 1fr; }
+  .section-title { margin-bottom: 24px; }
+  .timeline__item h3 { font-size: 19px; }
+  .project { padding: 20px; border-radius: 16px; }
+  .code { font-size: 11.5px; padding: 12px; }
+  .contact p { font-size: 17px; }
+
+  /* Horizontal swipe strips: cards sit side by side and bleed to the screen edge */
+  .posts__grid, .shots--phone {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; align-items: stretch;
+  }
+  .posts__grid::-webkit-scrollbar, .shots--phone::-webkit-scrollbar { display: none; }
+  .posts__grid {
+    grid-auto-columns: 80%; gap: 14px;
+    margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+  }
+  .posts__grid > * { scroll-snap-align: start; }
+  .post { padding: 16px; }
+  .post__title { font-size: 16px; }
+  .post--embed iframe { height: 520px; }
+  .post--empty { grid-column: auto; }
+  .shots--phone {
+    grid-auto-columns: 46%; max-width: none;
+    margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px;
+  }
+  .shots--phone > * { scroll-snap-align: start; }
+}
+@media (max-width: 380px) {
+  .nav__links { gap: 10px; font-size: 13px; }
+  .nav__logo { font-size: 13px; }
+}
+@media (max-width: 340px) {
+  .nav__logo span { display: none; }
 }
 
 /* CUSTOM CURSOR: dot on the mouse + ring that glides after it */
